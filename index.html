@@ -270,14 +270,20 @@
         </div>
 
         <!-- KHU VỰC NGÀY (THEO NGÀY) -->
-        <div id="dayInputs" class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Ngày thuê *</label>
-            <input type="date" id="startDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+        <div id="dayInputs" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Ngày thuê *</label>
+              <input type="date" id="startDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Ngày hết hạn *</label>
+              <input type="date" id="endDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Ngày hết hạn *</label>
-            <input type="date" id="endDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-600 mb-1">Thuê đến mấy giờ (giờ trả máy)</label>
+            <input type="time" id="dayEndTime" value="20:00" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
@@ -450,9 +456,7 @@
       if (o.rentalType === 'hour') {
         return new Date(`${o.endDate || o.startDate}T${o.endTime || '23:59'}`).getTime();
       }
-      const d = new Date(o.endDate);
-      d.setHours(23, 59, 59, 999);
-      return d.getTime();
+      return new Date(`${o.endDate}T${o.endTime || '23:59'}`).getTime();
     }
 
     function getStatus(o) {
@@ -465,11 +469,18 @@
         if (diffHours <= 1) return { key: 'soon', label: diffHours <= 0.1 ? 'Hết giờ rồi' : 'Còn ≤ 1 giờ', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700' };
         return { key: 'active', label: `Còn ${Math.ceil(diffHours)} giờ`, dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700' };
       }
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      const end = new Date(o.endDate); end.setHours(0, 0, 0, 0);
-      const diffDays = Math.round((end - today) / (1000 * 60 * 60 * 24));
-      if (diffDays < 0) return { key: 'overdue', label: `Quá hạn ${Math.abs(diffDays)} ngày`, dot: 'bg-red-500', badge: 'bg-red-50 text-red-700' };
-      if (diffDays <= 1) return { key: 'soon', label: diffDays === 0 ? 'Hết hôm nay' : 'Còn 1 ngày', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700' };
+      const end = new Date(`${o.endDate}T${o.endTime || '23:59'}`);
+      const diffHours = (end - now) / (1000 * 60 * 60);
+      if (diffHours < 0) {
+        const overDays = Math.floor(Math.abs(diffHours) / 24);
+        const label = overDays >= 1 ? `Quá hạn ${overDays} ngày` : `Quá hạn ${Math.ceil(Math.abs(diffHours))} giờ`;
+        return { key: 'overdue', label, dot: 'bg-red-500', badge: 'bg-red-50 text-red-700' };
+      }
+      if (diffHours <= 24) {
+        const hrsLeft = Math.ceil(diffHours);
+        return { key: 'soon', label: hrsLeft <= 1 ? 'Còn ≤ 1 giờ' : `Còn ${hrsLeft} giờ`, dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700' };
+      }
+      const diffDays = Math.ceil(diffHours / 24);
       return { key: 'active', label: `Còn ${diffDays} ngày`, dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700' };
     }
 
@@ -582,7 +593,7 @@
         const total = getOrderTotal(o);
         const timeText = isHour
           ? `${fmtDate(o.startDate)} · ${o.startTime} → ${o.endTime}`
-          : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}`;
+          : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}${o.endTime ? ` · ${o.endTime}` : ''}`;
         const subTimeText = isHour ? `${units} giờ thuê` : `${units} ngày thuê`;
         const typeBadge = isHour
           ? `<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">Theo giờ</span>`
@@ -637,7 +648,7 @@
         const total = getOrderTotal(o);
         const timeText = isHour
           ? `${fmtDate(o.startDate)} · ${o.startTime}→${o.endTime}`
-          : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}`;
+          : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}${o.endTime ? ` (${o.endTime})` : ''}`;
         const extendLabel = isHour ? '+1 giờ' : '+1 ngày';
 
         return `
@@ -689,6 +700,7 @@
       document.getElementById('modalTitle').textContent = 'Thêm đơn thuê mới';
       document.getElementById('startDate').value = addDaysStr(0);
       document.getElementById('endDate').value = addDaysStr(2);
+      document.getElementById('dayEndTime').value = '20:00';
       document.getElementById('hourDate').value = addDaysStr(0);
       document.getElementById('startTime').value = nowTimeStr(0);
       document.getElementById('endTime').value = nowTimeStr(3);
@@ -733,7 +745,7 @@
         startDate: isHour ? document.getElementById('hourDate').value : document.getElementById('startDate').value,
         endDate: isHour ? document.getElementById('hourDate').value : document.getElementById('endDate').value,
         startTime: isHour ? document.getElementById('startTime').value : '',
-        endTime: isHour ? document.getElementById('endTime').value : '',
+        endTime: isHour ? document.getElementById('endTime').value : document.getElementById('dayEndTime').value,
         dailyRate: Number(document.getElementById('dailyRate').value || 0),
         deposit: Number(document.getElementById('deposit').value || 0),
       };
@@ -768,6 +780,7 @@
       } else {
         document.getElementById('startDate').value = o.startDate;
         document.getElementById('endDate').value = o.endDate;
+        document.getElementById('dayEndTime').value = o.endTime || '20:00';
         setRentalType('day');
       }
       document.getElementById('orderModal').classList.remove('hidden');
@@ -819,7 +832,7 @@
       document.getElementById('invType').textContent = isHour ? 'Thuê theo giờ' : 'Thuê theo ngày';
       document.getElementById('invDates').textContent = isHour
         ? `${fmtDate(o.startDate)} (${o.startTime} → ${o.endTime}, ${units} giờ)`
-        : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)} (${units} ngày)`;
+        : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}${o.endTime ? ` · ${o.endTime}` : ''} (${units} ngày)`;
       document.getElementById('invTotal').textContent = fmtMoney(total);
       document.getElementById('invDeposit').textContent = fmtMoney(o.deposit);
       document.getElementById('invBalance').textContent = fmtMoney(Math.max(0, total - o.deposit));
@@ -827,7 +840,7 @@
     }
 
     function exportCSV() {
-      const header = ['Ma don', 'Hinh thuc', 'Khach hang', 'SDT', 'Thiet bi', 'Ngay thue', 'Ngay het han', 'Gio bat dau', 'Gio ket thuc', 'Don gia', 'Tien coc', 'Trang thai'];
+      const header = ['Ma don', 'Hinh thuc', 'Khach hang', 'SDT', 'Thiet bi', 'Ngay thue', 'Ngay het han', 'Gio bat dau', 'Gio tra may', 'Don gia', 'Tien coc', 'Trang thai'];
       const rows = orders.map(o => [o.id, o.rentalType === 'hour' ? 'Theo gio' : 'Theo ngay', `"${o.name}"`, o.phone, `"${o.equipment}"`, o.startDate, o.endDate, o.startTime || '', o.endTime || '', o.dailyRate, o.deposit, o.returned ? 'Da tra' : 'Dang thue']);
       const csv = '\uFEFF' + [header.join(','), ...rows.map(r => r.join(','))].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
