@@ -115,7 +115,7 @@
 
     <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 flex-1">
 
-      <!-- B. 4 THẺ KPI (ĐIỆN THOẠI: 2x2 | MÁY TÍNH: 4 CỘT) -->
+      <!-- B. 4 THẺ KPI -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <div onclick="setFilter('active')" class="cursor-pointer bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 hover:border-blue-400 active:scale-[0.98] transition">
           <div class="flex items-center justify-between">
@@ -181,7 +181,7 @@
 
           <div class="flex items-center gap-2">
             <select id="sortSelect" onchange="renderOrders()" class="flex-1 sm:flex-none text-xs sm:text-sm border border-slate-200 rounded-xl px-3 py-2 bg-white outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="dueAsc">Ngày trả gần nhất</option>
+              <option value="dueAsc">Hạn trả gần nhất</option>
               <option value="newest">Mới tạo nhất</option>
               <option value="totalDesc">Giá trị cao nhất</option>
             </select>
@@ -193,11 +193,10 @@
           </div>
         </div>
 
-        <!-- Tabs lọc dạng Pill (cuộn ngang mượt trên điện thoại) -->
         <div class="flex items-center gap-2 pt-2 border-t border-slate-100 overflow-x-auto no-scrollbar">
           <button data-filter="all" onclick="setFilter('all')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Tất cả</button>
           <button data-filter="active" onclick="setFilter('active')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Đang thuê</button>
-          <button data-filter="soon" onclick="setFilter('soon')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Sắp hết hạn</button>
+          <button data-filter="soon" onclick="setFilter('soon')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Sắp hết</button>
           <button data-filter="overdue" onclick="setFilter('overdue')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Quá hạn</button>
           <button data-filter="returned" onclick="setFilter('returned')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Đã trả</button>
         </div>
@@ -211,7 +210,7 @@
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 <th class="px-5 py-3.5">Khách hàng</th>
                 <th class="px-5 py-3.5">Thiết bị thuê</th>
-                <th class="px-5 py-3.5">Ngày thuê → Hết hạn</th>
+                <th class="px-5 py-3.5">Thời gian thuê → Hết hạn</th>
                 <th class="px-5 py-3.5">Tổng tiền / Cọc</th>
                 <th class="px-5 py-3.5">Trạng thái</th>
                 <th class="px-5 py-3.5 text-right">Thao tác</th>
@@ -243,6 +242,17 @@
       </div>
       <form id="orderForm" class="p-5 space-y-4">
         <input type="hidden" id="editOrderId" />
+
+        <!-- CHỌN HÌNH THỨC THUÊ: NGÀY HOẶC GIỜ -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button type="button" id="modeDayBtn" onclick="setRentalType('day')" class="py-2 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm">
+            <i class="fa-regular fa-calendar mr-1"></i> Thuê theo ngày
+          </button>
+          <button type="button" id="modeHourBtn" onclick="setRentalType('hour')" class="py-2 text-xs sm:text-sm font-medium rounded-lg transition text-slate-600 hover:text-slate-900">
+            <i class="fa-regular fa-clock mr-1"></i> Thuê theo giờ
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Tên khách hàng *</label>
@@ -259,20 +269,39 @@
           <input type="text" id="equipment" required placeholder="VD: Sony A7 IV + Lens 24-70mm GM" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <!-- KHU VỰC NGÀY (THEO NGÀY) -->
+        <div id="dayInputs" class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Ngày thuê *</label>
-            <input type="date" id="startDate" required onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="date" id="startDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Ngày hết hạn *</label>
-            <input type="date" id="endDate" required onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="date" id="endDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- KHU VỰC GIỜ (THEO GIỜ) -->
+        <div id="hourInputs" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Ngày thuê *</label>
+            <input type="date" id="hourDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Giờ bắt đầu *</label>
+              <input type="time" id="startTime" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Giờ kết thúc *</label>
+              <input type="time" id="endTime" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Đơn giá / ngày *</label>
+            <label id="rateLabel" class="block text-xs font-medium text-slate-600 mb-1">Đơn giá / ngày *</label>
             <input type="number" id="dailyRate" required min="0" step="10000" oninput="calcTotal()" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
@@ -282,7 +311,7 @@
         </div>
 
         <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 flex items-center justify-between">
-          <span class="text-xs font-medium text-blue-800">Tạm tính (<span id="calcDays">1</span> ngày):</span>
+          <span class="text-xs font-medium text-blue-800">Tạm tính (<span id="calcDuration">1 ngày</span>):</span>
           <span id="calcTotalPreview" class="text-base font-bold text-blue-700">0đ</span>
         </div>
 
@@ -309,6 +338,7 @@
           <div class="flex justify-between gap-2"><span class="text-slate-500">Khách hàng:</span><span id="invName" class="font-semibold text-right"></span></div>
           <div class="flex justify-between gap-2"><span class="text-slate-500">Số điện thoại:</span><span id="invPhone"></span></div>
           <div class="flex justify-between gap-2"><span class="text-slate-500">Thiết bị:</span><span id="invEquip" class="font-medium text-right max-w-[200px]"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">Hình thức:</span><span id="invType" class="font-medium text-right"></span></div>
           <div class="flex justify-between gap-2"><span class="text-slate-500">Thời gian:</span><span id="invDates" class="text-right"></span></div>
           <div class="border-t border-dashed border-slate-200 my-2 pt-2 flex justify-between"><span class="text-slate-500">Tổng tiền thuê:</span><span id="invTotal" class="font-bold text-slate-900"></span></div>
           <div class="flex justify-between"><span class="text-slate-500">Đã cọc:</span><span id="invDeposit" class="text-emerald-600 font-medium"></span></div>
@@ -335,12 +365,19 @@
     const STORAGE_KEY = 'camrent_pro_orders_v3';
 
     let currentFilter = 'all';
+    let currentRentalType = 'day';
     let orders = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
     function addDaysStr(days) {
       const d = new Date();
       d.setDate(d.getDate() + days);
       return d.toISOString().split('T')[0];
+    }
+
+    function nowTimeStr(offsetHours = 0) {
+      const d = new Date();
+      d.setHours(d.getHours() + offsetHours);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
     function saveOrders() {
@@ -390,17 +427,44 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // ========== TIỆN ÍCH NGÀY & TIỀN ==========
+    // ========== TIỆN ÍCH NGÀY, GIỜ & TIỀN ==========
     const fmtMoney = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
     const fmtDate = (s) => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
 
-    function getDaysBetween(start, end) {
-      const diff = (new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24);
+    function getOrderUnits(o) {
+      if (o.rentalType === 'hour') {
+        const start = new Date(`${o.startDate}T${o.startTime || '00:00'}`);
+        const end = new Date(`${o.endDate || o.startDate}T${o.endTime || '00:00'}`);
+        const hrs = Math.ceil((end - start) / (1000 * 60 * 60));
+        return Math.max(1, hrs);
+      }
+      const diff = (new Date(o.endDate) - new Date(o.startDate)) / (1000 * 60 * 60 * 24);
       return Math.max(1, Math.round(diff));
+    }
+
+    function getOrderTotal(o) {
+      return getOrderUnits(o) * Number(o.dailyRate || 0);
+    }
+
+    function getEndTimestamp(o) {
+      if (o.rentalType === 'hour') {
+        return new Date(`${o.endDate || o.startDate}T${o.endTime || '23:59'}`).getTime();
+      }
+      const d = new Date(o.endDate);
+      d.setHours(23, 59, 59, 999);
+      return d.getTime();
     }
 
     function getStatus(o) {
       if (o.returned) return { key: 'returned', label: 'Đã trả', dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700' };
+      const now = new Date();
+      if (o.rentalType === 'hour') {
+        const end = new Date(`${o.endDate || o.startDate}T${o.endTime || '00:00'}`);
+        const diffHours = Math.round((end - now) / (1000 * 60 * 60) * 10) / 10;
+        if (diffHours < 0) return { key: 'overdue', label: `Quá hạn ${Math.ceil(Math.abs(diffHours))} giờ`, dot: 'bg-red-500', badge: 'bg-red-50 text-red-700' };
+        if (diffHours <= 1) return { key: 'soon', label: diffHours <= 0.1 ? 'Hết giờ rồi' : 'Còn ≤ 1 giờ', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700' };
+        return { key: 'active', label: `Còn ${Math.ceil(diffHours)} giờ`, dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700' };
+      }
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const end = new Date(o.endDate); end.setHours(0, 0, 0, 0);
       const diffDays = Math.round((end - today) / (1000 * 60 * 60 * 24));
@@ -418,6 +482,24 @@
       document.getElementById('toastMsg').textContent = msg;
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    // ========== CHUYỂN ĐỔI THUÊ NGÀY / GIỜ ==========
+    function setRentalType(type) {
+      currentRentalType = type;
+      const isHour = type === 'hour';
+      document.getElementById('dayInputs').classList.toggle('hidden', isHour);
+      document.getElementById('hourInputs').classList.toggle('hidden', !isHour);
+      document.getElementById('rateLabel').textContent = isHour ? 'Đơn giá / giờ *' : 'Đơn giá / ngày *';
+
+      document.getElementById('modeDayBtn').className = !isHour
+        ? 'py-2 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm'
+        : 'py-2 text-xs sm:text-sm font-medium rounded-lg transition text-slate-600 hover:text-slate-900';
+      document.getElementById('modeHourBtn').className = isHour
+        ? 'py-2 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-purple-600 shadow-sm'
+        : 'py-2 text-xs sm:text-sm font-medium rounded-lg transition text-slate-600 hover:text-slate-900';
+
+      calcTotal();
     }
 
     // ========== RENDER DASHBOARD ==========
@@ -441,8 +523,7 @@
 
       orders.forEach(o => {
         const st = getStatus(o);
-        const total = getDaysBetween(o.startDate, o.endDate) * o.dailyRate;
-        revenue += total;
+        revenue += getOrderTotal(o);
         counts[st.key]++;
         if (!o.returned) depositHeld += Number(o.deposit || 0);
         if (st.key === 'active') active++;
@@ -487,35 +568,45 @@
       });
 
       const sortMode = document.getElementById('sortSelect').value;
-      if (sortMode === 'dueAsc') filtered.sort((a, b) => new Date(a.endDate) - new Date(b.endDate));
+      if (sortMode === 'dueAsc') filtered.sort((a, b) => getEndTimestamp(a) - getEndTimestamp(b));
       if (sortMode === 'newest') filtered.sort((a, b) => b.id - a.id);
-      if (sortMode === 'totalDesc') filtered.sort((a, b) => (getDaysBetween(b.startDate, b.endDate) * b.dailyRate) - (getDaysBetween(a.startDate, a.endDate) * a.dailyRate));
+      if (sortMode === 'totalDesc') filtered.sort((a, b) => getOrderTotal(b) - getOrderTotal(a));
 
       document.getElementById('emptyState').classList.toggle('hidden', filtered.length > 0);
 
       // Render bảng cho máy tính
       document.getElementById('ordersTableBody').innerHTML = filtered.map(o => {
         const st = getStatus(o);
-        const days = getDaysBetween(o.startDate, o.endDate);
-        const total = days * o.dailyRate;
+        const isHour = o.rentalType === 'hour';
+        const units = getOrderUnits(o);
+        const total = getOrderTotal(o);
+        const timeText = isHour
+          ? `${fmtDate(o.startDate)} · ${o.startTime} → ${o.endTime}`
+          : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}`;
+        const subTimeText = isHour ? `${units} giờ thuê` : `${units} ngày thuê`;
+        const typeBadge = isHour
+          ? `<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">Theo giờ</span>`
+          : '';
+        const extendLabel = isHour ? '+1 giờ' : '+1 ngày';
+
         return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="px-5 py-4">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">${getInitials(o.name)}</div>
+                <div class="w-9 h-9 rounded-full ${isHour ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'} font-bold text-xs flex items-center justify-center shrink-0">${getInitials(o.name)}</div>
                 <div>
-                  <p class="font-semibold text-slate-900">${o.name}</p>
+                  <p class="font-semibold text-slate-900">${o.name}${typeBadge}</p>
                   <p class="text-xs text-slate-500">${o.phone} · #${o.id}</p>
                 </div>
               </div>
             </td>
             <td class="px-5 py-4">
               <p class="font-medium text-slate-800">${o.equipment}</p>
-              <p class="text-xs text-slate-500">${fmtMoney(o.dailyRate)}/ngày</p>
+              <p class="text-xs text-slate-500">${fmtMoney(o.dailyRate)}/${isHour ? 'giờ' : 'ngày'}</p>
             </td>
             <td class="px-5 py-4 whitespace-nowrap">
-              <p class="text-slate-800 font-medium">${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}</p>
-              <p class="text-xs text-slate-500">${days} ngày thuê</p>
+              <p class="text-slate-800 font-medium">${timeText}</p>
+              <p class="text-xs text-slate-500">${subTimeText}</p>
             </td>
             <td class="px-5 py-4 whitespace-nowrap">
               <p class="font-bold text-slate-900">${fmtMoney(total)}</p>
@@ -528,7 +619,7 @@
             </td>
             <td class="px-5 py-4 whitespace-nowrap text-right">
               <div class="inline-flex items-center gap-1">
-                ${!o.returned ? `<button onclick="extendOrder(${o.id}, 1)" title="Gia hạn +1 ngày" class="px-2 py-1.5 text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg">+1 ngày</button>` : ''}
+                ${!o.returned ? `<button onclick="extendOrder(${o.id}, 1)" title="Gia hạn ${extendLabel}" class="px-2 py-1.5 text-xs font-medium ${isHour ? 'bg-purple-50 text-purple-700 hover:bg-purple-100' : 'bg-blue-50 text-blue-700 hover:bg-blue-100'} rounded-lg">${extendLabel}</button>` : ''}
                 ${!o.returned ? `<button onclick="markReturned(${o.id})" title="Đánh dấu đã trả" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100"><i class="fa-solid fa-check"></i></button>` : ''}
                 <button onclick="viewInvoice(${o.id})" title="Xem/In hóa đơn" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200"><i class="fa-solid fa-receipt"></i></button>
                 <button onclick="editOrder(${o.id})" title="Sửa" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200"><i class="fa-solid fa-pen"></i></button>
@@ -541,15 +632,21 @@
       // Render thẻ Card cho điện thoại
       document.getElementById('ordersCardList').innerHTML = filtered.map(o => {
         const st = getStatus(o);
-        const days = getDaysBetween(o.startDate, o.endDate);
-        const total = days * o.dailyRate;
+        const isHour = o.rentalType === 'hour';
+        const units = getOrderUnits(o);
+        const total = getOrderTotal(o);
+        const timeText = isHour
+          ? `${fmtDate(o.startDate)} · ${o.startTime}→${o.endTime}`
+          : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}`;
+        const extendLabel = isHour ? '+1 giờ' : '+1 ngày';
+
         return `
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">${getInitials(o.name)}</div>
+                <div class="w-9 h-9 rounded-full ${isHour ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'} font-bold text-xs flex items-center justify-center shrink-0">${getInitials(o.name)}</div>
                 <div class="min-w-0">
-                  <p class="font-bold text-slate-900 text-sm truncate">${o.name}</p>
+                  <p class="font-bold text-slate-900 text-sm truncate">${o.name} ${isHour ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">Giờ</span>' : ''}</p>
                   <a href="tel:${o.phone}" class="text-xs text-blue-600 font-medium">${o.phone}</a>
                 </div>
               </div>
@@ -561,8 +658,8 @@
             <div class="bg-slate-50 rounded-xl p-3 space-y-1.5 text-xs">
               <p class="font-semibold text-slate-800 text-sm">${o.equipment}</p>
               <div class="flex justify-between text-slate-600">
-                <span><i class="fa-regular fa-calendar mr-1"></i>${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}</span>
-                <span>${days} ngày</span>
+                <span><i class="fa-regular ${isHour ? 'fa-clock' : 'fa-calendar'} mr-1"></i>${timeText}</span>
+                <span>${units} ${isHour ? 'giờ' : 'ngày'}</span>
               </div>
               <div class="flex justify-between pt-1.5 border-t border-slate-200/70">
                 <span class="text-slate-500">Cọc: ${fmtMoney(o.deposit)}</span>
@@ -571,7 +668,7 @@
             </div>
 
             <div class="flex items-center gap-1.5 pt-0.5">
-              ${!o.returned ? `<button onclick="extendOrder(${o.id}, 1)" class="flex-1 py-2 text-xs font-semibold bg-blue-50 text-blue-700 rounded-xl">+1 ngày</button>` : ''}
+              ${!o.returned ? `<button onclick="extendOrder(${o.id}, 1)" class="flex-1 py-2 text-xs font-semibold ${isHour ? 'bg-purple-50 text-purple-700' : 'bg-blue-50 text-blue-700'} rounded-xl">${extendLabel}</button>` : ''}
               ${!o.returned ? `<button onclick="markReturned(${o.id})" class="flex-1 py-2 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-xl"><i class="fa-solid fa-check mr-1"></i>Trả</button>` : ''}
               <button onclick="viewInvoice(${o.id})" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-receipt"></i></button>
               <button onclick="editOrder(${o.id})" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
@@ -592,8 +689,11 @@
       document.getElementById('modalTitle').textContent = 'Thêm đơn thuê mới';
       document.getElementById('startDate').value = addDaysStr(0);
       document.getElementById('endDate').value = addDaysStr(2);
+      document.getElementById('hourDate').value = addDaysStr(0);
+      document.getElementById('startTime').value = nowTimeStr(0);
+      document.getElementById('endTime').value = nowTimeStr(3);
       document.getElementById('dailyRate').value = 400000;
-      calcTotal();
+      setRentalType('day');
       document.getElementById('orderModal').classList.remove('hidden');
     }
 
@@ -602,25 +702,38 @@
     }
 
     function calcTotal() {
-      const s = document.getElementById('startDate').value;
-      const e = document.getElementById('endDate').value;
       const r = Number(document.getElementById('dailyRate').value || 0);
-      if (s && e) {
-        const d = getDaysBetween(s, e);
-        document.getElementById('calcDays').textContent = d;
-        document.getElementById('calcTotalPreview').textContent = fmtMoney(d * r);
+      if (currentRentalType === 'hour') {
+        const d = document.getElementById('hourDate').value || addDaysStr(0);
+        const st = document.getElementById('startTime').value || '08:00';
+        const et = document.getElementById('endTime').value || '11:00';
+        const hrs = getOrderUnits({ rentalType: 'hour', startDate: d, endDate: d, startTime: st, endTime: et });
+        document.getElementById('calcDuration').textContent = `${hrs} giờ`;
+        document.getElementById('calcTotalPreview').textContent = fmtMoney(hrs * r);
+      } else {
+        const s = document.getElementById('startDate').value;
+        const e = document.getElementById('endDate').value;
+        if (s && e) {
+          const days = getOrderUnits({ rentalType: 'day', startDate: s, endDate: e });
+          document.getElementById('calcDuration').textContent = `${days} ngày`;
+          document.getElementById('calcTotalPreview').textContent = fmtMoney(days * r);
+        }
       }
     }
 
     document.getElementById('orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = document.getElementById('editOrderId').value;
+      const isHour = currentRentalType === 'hour';
       const payload = {
+        rentalType: currentRentalType,
         name: document.getElementById('customerName').value.trim(),
         phone: document.getElementById('customerPhone').value.trim(),
         equipment: document.getElementById('equipment').value.trim(),
-        startDate: document.getElementById('startDate').value,
-        endDate: document.getElementById('endDate').value,
+        startDate: isHour ? document.getElementById('hourDate').value : document.getElementById('startDate').value,
+        endDate: isHour ? document.getElementById('hourDate').value : document.getElementById('endDate').value,
+        startTime: isHour ? document.getElementById('startTime').value : '',
+        endTime: isHour ? document.getElementById('endTime').value : '',
         dailyRate: Number(document.getElementById('dailyRate').value || 0),
         deposit: Number(document.getElementById('deposit').value || 0),
       };
@@ -645,22 +758,37 @@
       document.getElementById('customerName').value = o.name;
       document.getElementById('customerPhone').value = o.phone;
       document.getElementById('equipment').value = o.equipment;
-      document.getElementById('startDate').value = o.startDate;
-      document.getElementById('endDate').value = o.endDate;
       document.getElementById('dailyRate').value = o.dailyRate;
       document.getElementById('deposit').value = o.deposit;
-      calcTotal();
+      if (o.rentalType === 'hour') {
+        document.getElementById('hourDate').value = o.startDate;
+        document.getElementById('startTime').value = o.startTime || '08:00';
+        document.getElementById('endTime').value = o.endTime || '11:00';
+        setRentalType('hour');
+      } else {
+        document.getElementById('startDate').value = o.startDate;
+        document.getElementById('endDate').value = o.endDate;
+        setRentalType('day');
+      }
       document.getElementById('orderModal').classList.remove('hidden');
     }
 
-    function extendOrder(id, days) {
+    function extendOrder(id, amount) {
       const o = orders.find(x => x.id === id);
-      const d = new Date(o.endDate);
-      d.setDate(d.getDate() + days);
-      o.endDate = d.toISOString().split('T')[0];
+      if (o.rentalType === 'hour') {
+        const d = new Date(`${o.endDate || o.startDate}T${o.endTime || '00:00'}`);
+        d.setHours(d.getHours() + amount);
+        o.endDate = d.toISOString().split('T')[0];
+        o.endTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        showToast(`Đã gia hạn thêm ${amount} giờ!`);
+      } else {
+        const d = new Date(o.endDate);
+        d.setDate(d.getDate() + amount);
+        o.endDate = d.toISOString().split('T')[0];
+        showToast(`Đã gia hạn thêm ${amount} ngày!`);
+      }
       saveOrders();
       renderOrders();
-      showToast(`Đã gia hạn thêm ${days} ngày!`);
     }
 
     function markReturned(id) {
@@ -668,7 +796,7 @@
       o.returned = true;
       saveOrders();
       renderOrders();
-      showToast(`Đã hoàn tất trả máy!`);
+      showToast('Đã hoàn tất trả máy!');
     }
 
     function deleteOrder(id) {
@@ -681,13 +809,17 @@
 
     function viewInvoice(id) {
       const o = orders.find(x => x.id === id);
-      const days = getDaysBetween(o.startDate, o.endDate);
-      const total = days * o.dailyRate;
+      const isHour = o.rentalType === 'hour';
+      const units = getOrderUnits(o);
+      const total = getOrderTotal(o);
       document.getElementById('invId').textContent = `#${o.id}`;
       document.getElementById('invName').textContent = o.name;
       document.getElementById('invPhone').textContent = o.phone;
       document.getElementById('invEquip').textContent = o.equipment;
-      document.getElementById('invDates').textContent = `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)} (${days} ngày)`;
+      document.getElementById('invType').textContent = isHour ? 'Thuê theo giờ' : 'Thuê theo ngày';
+      document.getElementById('invDates').textContent = isHour
+        ? `${fmtDate(o.startDate)} (${o.startTime} → ${o.endTime}, ${units} giờ)`
+        : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)} (${units} ngày)`;
       document.getElementById('invTotal').textContent = fmtMoney(total);
       document.getElementById('invDeposit').textContent = fmtMoney(o.deposit);
       document.getElementById('invBalance').textContent = fmtMoney(Math.max(0, total - o.deposit));
@@ -695,8 +827,8 @@
     }
 
     function exportCSV() {
-      const header = ['Ma don', 'Khach hang', 'SDT', 'Thiet bi', 'Ngay thue', 'Ngay het han', 'Don gia/ngay', 'Tien coc', 'Trang thai'];
-      const rows = orders.map(o => [o.id, `"${o.name}"`, o.phone, `"${o.equipment}"`, o.startDate, o.endDate, o.dailyRate, o.deposit, o.returned ? 'Da tra' : 'Dang thue']);
+      const header = ['Ma don', 'Hinh thuc', 'Khach hang', 'SDT', 'Thiet bi', 'Ngay thue', 'Ngay het han', 'Gio bat dau', 'Gio ket thuc', 'Don gia', 'Tien coc', 'Trang thai'];
+      const rows = orders.map(o => [o.id, o.rentalType === 'hour' ? 'Theo gio' : 'Theo ngay', `"${o.name}"`, o.phone, `"${o.equipment}"`, o.startDate, o.endDate, o.startTime || '', o.endTime || '', o.dailyRate, o.deposit, o.returned ? 'Da tra' : 'Dang thue']);
       const csv = '\uFEFF' + [header.join(','), ...rows.map(r => r.join(','))].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
