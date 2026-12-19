@@ -34,7 +34,7 @@
           <i class="fa-solid fa-camera-retro text-2xl"></i>
         </div>
         <h1 class="text-2xl font-bold text-slate-900">CamRent Pro</h1>
-        <p class="text-sm text-slate-500 mt-1">Quản lý cho thuê máy ảnh</p>
+        <p class="text-sm text-slate-500 mt-1">Quản lý cho thuê máy ảnh Canon R50</p>
       </div>
 
       <form id="loginForm" class="space-y-4">
@@ -86,7 +86,12 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button onclick="openPricingModal()" title="Chỉnh sửa bảng giá" class="h-9 px-2.5 sm:px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/70 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-tags"></i>
+            <span class="hidden sm:inline">Bảng giá</span>
+          </button>
+
           <div class="relative">
             <button onclick="toggleNotifications()" class="relative w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
               <i class="fa-regular fa-bell"></i>
@@ -233,6 +238,68 @@
     </main>
   </div>
 
+  <!-- ==================== MODAL CHỈNH SỬA BẢNG GIÁ ==================== -->
+  <div id="pricingModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Bảng giá cố định</h2>
+          <p class="text-xs text-slate-500">Chỉnh sửa mức giá tự động tính tiền</p>
+        </div>
+        <button onclick="closePricingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="pricingForm" class="p-5 space-y-4">
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold text-purple-700 uppercase tracking-wider"><i class="fa-regular fa-clock mr-1"></i> Thuê theo giờ</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">2 tiếng (đ)</label>
+              <input type="number" id="priceH2" min="0" step="1000" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-purple-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">4 tiếng (đ)</label>
+              <input type="number" id="priceH4" min="0" step="1000" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-purple-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">6 tiếng (đ)</label>
+              <input type="number" id="priceH6" min="0" step="1000" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-purple-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+          <p class="text-xs font-bold text-blue-700 uppercase tracking-wider"><i class="fa-regular fa-calendar mr-1"></i> Thuê theo ngày</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">1 ngày (đ)</label>
+              <input type="number" id="priceD1" min="0" step="1000" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">2 ngày (đ)</label>
+              <input type="number" id="priceD2" min="0" step="1000" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">3 ngày (đ)</label>
+              <input type="number" id="priceD3" min="0" step="1000" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">+4 ngày (đ/ngày)</label>
+              <input type="number" id="priceD4Plus" min="0" step="1000" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="resetPricing()" class="text-xs font-medium text-slate-500 hover:text-slate-700 underline">Khôi phục mặc định</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closePricingModal()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-xl">Hủy</button>
+            <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-xl">Lưu giá</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL THÊM / SỬA ĐƠN ==================== -->
   <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto">
@@ -266,7 +333,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Thiết bị (Máy ảnh / Ống kính) *</label>
-          <input type="text" id="equipment" required placeholder="VD: Sony A7 IV + Lens 24-70mm GM" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" id="equipment" required placeholder="VD: Canon R50 + Kit 18-45mm" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <!-- KHU VỰC NGÀY (THEO NGÀY) -->
@@ -274,11 +341,11 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-slate-600 mb-1">Ngày thuê *</label>
-              <input type="date" id="startDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="date" id="startDate" onchange="calcTotal(true)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-600 mb-1">Ngày hết hạn *</label>
-              <input type="date" id="endDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="date" id="endDate" onchange="calcTotal(true)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
           <div>
@@ -289,36 +356,42 @@
 
         <!-- KHU VỰC GIỜ (THEO GIỜ) -->
         <div id="hourInputs" class="hidden space-y-3">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] text-slate-500 self-center mr-1">Chọn nhanh:</span>
+            <button type="button" onclick="applyHourPreset(2)" class="px-2.5 py-1 text-xs font-semibold bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg">2 tiếng</button>
+            <button type="button" onclick="applyHourPreset(4)" class="px-2.5 py-1 text-xs font-semibold bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg">4 tiếng</button>
+            <button type="button" onclick="applyHourPreset(6)" class="px-2.5 py-1 text-xs font-semibold bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg">6 tiếng</button>
+          </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Ngày thuê *</label>
-            <input type="date" id="hourDate" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="date" id="hourDate" onchange="calcTotal(true)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-slate-600 mb-1">Giờ bắt đầu *</label>
-              <input type="time" id="startTime" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="time" id="startTime" onchange="calcTotal(true)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-600 mb-1">Giờ kết thúc *</label>
-              <input type="time" id="endTime" onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="time" id="endTime" onchange="calcTotal(true)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label id="rateLabel" class="block text-xs font-medium text-slate-600 mb-1">Đơn giá / ngày *</label>
-            <input type="number" id="dailyRate" required min="0" step="10000" oninput="calcTotal()" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-600 mb-1">Tổng tiền thuê (có thể sửa)</label>
+            <input type="number" id="customTotal" required min="0" step="1000" oninput="updatePreviewFromInput()" class="w-full px-3.5 py-2.5 border border-blue-200 bg-blue-50/40 rounded-xl text-sm font-bold text-blue-700 outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Tiền cọc (VNĐ)</label>
-            <input type="number" id="deposit" min="0" step="50000" value="0" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="number" id="deposit" min="0" step="10000" value="0" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
         <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 flex items-center justify-between">
-          <span class="text-xs font-medium text-blue-800">Tạm tính (<span id="calcDuration">1 ngày</span>):</span>
-          <span id="calcTotalPreview" class="text-base font-bold text-blue-700">0đ</span>
+          <span class="text-xs font-medium text-blue-800">Tự tính (<span id="calcDuration">1 ngày</span>):</span>
+          <span id="calcTotalPreview" class="text-base font-bold text-blue-700">200.000đ</span>
         </div>
 
         <div class="flex gap-2 pt-1">
@@ -369,10 +442,40 @@
     const ADMIN_EMAIL = 'chothuemayanhtv2026@gmail.com';
     const ADMIN_PASS = 'chothuemayanh123';
     const STORAGE_KEY = 'camrent_pro_orders_v3';
+    const PRICING_KEY = 'camrent_pro_pricing_v1';
 
+    const DEFAULT_PRICING = {
+      h2: 70000,
+      h4: 120000,
+      h6: 150000,
+      d1: 200000,
+      d2: 380000,
+      d3: 540000,
+      d4Plus: 160000
+    };
+
+    let pricing = JSON.parse(localStorage.getItem(PRICING_KEY)) || { ...DEFAULT_PRICING };
     let currentFilter = 'all';
     let currentRentalType = 'day';
     let orders = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    function savePricing() { localStorage.setItem(PRICING_KEY, JSON.stringify(pricing)); }
+    function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
+
+    function calcPriceByTable(type, units) {
+      if (type === 'hour') {
+        if (units <= 2) return pricing.h2;
+        if (units <= 4) return pricing.h4;
+        if (units <= 6) return pricing.h6;
+        // Trên 6 tiếng: tính gói 6 tiếng + trung bình theo gói gần nhất
+        return Math.min(pricing.d1, pricing.h6 + Math.ceil((units - 6) / 2) * (pricing.h4 - pricing.h2));
+      } else {
+        if (units <= 1) return pricing.d1;
+        if (units === 2) return pricing.d2;
+        if (units === 3) return pricing.d3;
+        return pricing.d3 + (units - 3) * pricing.d4Plus;
+      }
+    }
 
     function addDaysStr(days) {
       const d = new Date();
@@ -386,9 +489,44 @@
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
-    function saveOrders() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    // ========== BẢNG GIÁ MODAL ==========
+    function openPricingModal() {
+      document.getElementById('priceH2').value = pricing.h2;
+      document.getElementById('priceH4').value = pricing.h4;
+      document.getElementById('priceH6').value = pricing.h6;
+      document.getElementById('priceD1').value = pricing.d1;
+      document.getElementById('priceD2').value = pricing.d2;
+      document.getElementById('priceD3').value = pricing.d3;
+      document.getElementById('priceD4Plus').value = pricing.d4Plus;
+      document.getElementById('pricingModal').classList.remove('hidden');
     }
+
+    function closePricingModal() {
+      document.getElementById('pricingModal').classList.add('hidden');
+    }
+
+    function resetPricing() {
+      pricing = { ...DEFAULT_PRICING };
+      savePricing();
+      openPricingModal();
+      showToast('Đã khôi phục bảng giá mặc định!');
+    }
+
+    document.getElementById('pricingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      pricing = {
+        h2: Number(document.getElementById('priceH2').value || 0),
+        h4: Number(document.getElementById('priceH4').value || 0),
+        h6: Number(document.getElementById('priceH6').value || 0),
+        d1: Number(document.getElementById('priceD1').value || 0),
+        d2: Number(document.getElementById('priceD2').value || 0),
+        d3: Number(document.getElementById('priceD3').value || 0),
+        d4Plus: Number(document.getElementById('priceD4Plus').value || 0),
+      };
+      savePricing();
+      closePricingModal();
+      showToast('Đã cập nhật bảng giá!');
+    });
 
     // ========== ĐĂNG NHẬP ==========
     function togglePassword() {
@@ -449,13 +587,12 @@
     }
 
     function getOrderTotal(o) {
+      if (typeof o.totalAmount === 'number') return o.totalAmount;
       return getOrderUnits(o) * Number(o.dailyRate || 0);
     }
 
     function getEndTimestamp(o) {
-      if (o.rentalType === 'hour') {
-        return new Date(`${o.endDate || o.startDate}T${o.endTime || '23:59'}`).getTime();
-      }
+      if (o.rentalType === 'hour') return new Date(`${o.endDate || o.startDate}T${o.endTime || '23:59'}`).getTime();
       return new Date(`${o.endDate}T${o.endTime || '23:59'}`).getTime();
     }
 
@@ -496,12 +633,11 @@
     }
 
     // ========== CHUYỂN ĐỔI THUÊ NGÀY / GIỜ ==========
-    function setRentalType(type) {
+    function setRentalType(type, autoCalc = true) {
       currentRentalType = type;
       const isHour = type === 'hour';
       document.getElementById('dayInputs').classList.toggle('hidden', isHour);
       document.getElementById('hourInputs').classList.toggle('hidden', !isHour);
-      document.getElementById('rateLabel').textContent = isHour ? 'Đơn giá / giờ *' : 'Đơn giá / ngày *';
 
       document.getElementById('modeDayBtn').className = !isHour
         ? 'py-2 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-blue-600 shadow-sm'
@@ -510,19 +646,21 @@
         ? 'py-2 text-xs sm:text-sm font-semibold rounded-lg transition bg-white text-purple-600 shadow-sm'
         : 'py-2 text-xs sm:text-sm font-medium rounded-lg transition text-slate-600 hover:text-slate-900';
 
-      calcTotal();
+      calcTotal(autoCalc);
+    }
+
+    function applyHourPreset(hours) {
+      const startDate = document.getElementById('hourDate').value || addDaysStr(0);
+      const startTime = document.getElementById('startTime').value || nowTimeStr(0);
+      const d = new Date(`${startDate}T${startTime}`);
+      d.setHours(d.getHours() + hours);
+      document.getElementById('endTime').value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      calcTotal(true);
     }
 
     // ========== RENDER DASHBOARD ==========
-    function setFilter(f) {
-      currentFilter = f;
-      renderOrders();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      renderOrders();
-    }
+    function setFilter(f) { currentFilter = f; renderOrders(); }
+    function clearSearch() { document.getElementById('searchInput').value = ''; renderOrders(); }
 
     function renderOrders() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
@@ -585,7 +723,6 @@
 
       document.getElementById('emptyState').classList.toggle('hidden', filtered.length > 0);
 
-      // Render bảng cho máy tính
       document.getElementById('ordersTableBody').innerHTML = filtered.map(o => {
         const st = getStatus(o);
         const isHour = o.rentalType === 'hour';
@@ -595,9 +732,7 @@
           ? `${fmtDate(o.startDate)} · ${o.startTime} → ${o.endTime}`
           : `${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}${o.endTime ? ` · ${o.endTime}` : ''}`;
         const subTimeText = isHour ? `${units} giờ thuê` : `${units} ngày thuê`;
-        const typeBadge = isHour
-          ? `<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">Theo giờ</span>`
-          : '';
+        const typeBadge = isHour ? `<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">Theo giờ</span>` : '';
         const extendLabel = isHour ? '+1 giờ' : '+1 ngày';
 
         return `
@@ -613,7 +748,7 @@
             </td>
             <td class="px-5 py-4">
               <p class="font-medium text-slate-800">${o.equipment}</p>
-              <p class="text-xs text-slate-500">${fmtMoney(o.dailyRate)}/${isHour ? 'giờ' : 'ngày'}</p>
+              <p class="text-xs text-slate-500">${isHour ? 'Gói theo giờ' : 'Gói theo ngày'}</p>
             </td>
             <td class="px-5 py-4 whitespace-nowrap">
               <p class="text-slate-800 font-medium">${timeText}</p>
@@ -640,7 +775,6 @@
           </tr>`;
       }).join('');
 
-      // Render thẻ Card cho điện thoại
       document.getElementById('ordersCardList').innerHTML = filtered.map(o => {
         const st = getStatus(o);
         const isHour = o.rentalType === 'hour';
@@ -690,47 +824,51 @@
     }
 
     // ========== THAO TÁC ĐƠN ==========
-    function toggleNotifications() {
-      document.getElementById('notifDropdown').classList.toggle('hidden');
-    }
+    function toggleNotifications() { document.getElementById('notifDropdown').classList.toggle('hidden'); }
 
     function openModal() {
       document.getElementById('orderForm').reset();
       document.getElementById('editOrderId').value = '';
       document.getElementById('modalTitle').textContent = 'Thêm đơn thuê mới';
+      document.getElementById('equipment').value = 'Canon R50';
       document.getElementById('startDate').value = addDaysStr(0);
-      document.getElementById('endDate').value = addDaysStr(2);
+      document.getElementById('endDate').value = addDaysStr(1);
       document.getElementById('dayEndTime').value = '20:00';
       document.getElementById('hourDate').value = addDaysStr(0);
       document.getElementById('startTime').value = nowTimeStr(0);
-      document.getElementById('endTime').value = nowTimeStr(3);
-      document.getElementById('dailyRate').value = 400000;
-      setRentalType('day');
+      document.getElementById('endTime').value = nowTimeStr(2);
+      setRentalType('day', true);
       document.getElementById('orderModal').classList.remove('hidden');
     }
 
-    function closeModal() {
-      document.getElementById('orderModal').classList.add('hidden');
-    }
+    function closeModal() { document.getElementById('orderModal').classList.add('hidden'); }
 
-    function calcTotal() {
-      const r = Number(document.getElementById('dailyRate').value || 0);
+    function calcTotal(updateInput = true) {
+      let units = 1;
+      let label = '1 ngày';
       if (currentRentalType === 'hour') {
         const d = document.getElementById('hourDate').value || addDaysStr(0);
         const st = document.getElementById('startTime').value || '08:00';
-        const et = document.getElementById('endTime').value || '11:00';
-        const hrs = getOrderUnits({ rentalType: 'hour', startDate: d, endDate: d, startTime: st, endTime: et });
-        document.getElementById('calcDuration').textContent = `${hrs} giờ`;
-        document.getElementById('calcTotalPreview').textContent = fmtMoney(hrs * r);
+        const et = document.getElementById('endTime').value || '10:00';
+        units = getOrderUnits({ rentalType: 'hour', startDate: d, endDate: d, startTime: st, endTime: et });
+        label = `${units} giờ`;
       } else {
         const s = document.getElementById('startDate').value;
         const e = document.getElementById('endDate').value;
         if (s && e) {
-          const days = getOrderUnits({ rentalType: 'day', startDate: s, endDate: e });
-          document.getElementById('calcDuration').textContent = `${days} ngày`;
-          document.getElementById('calcTotalPreview').textContent = fmtMoney(days * r);
+          units = getOrderUnits({ rentalType: 'day', startDate: s, endDate: e });
+          label = `${units} ngày`;
         }
       }
+      const price = calcPriceByTable(currentRentalType, units);
+      document.getElementById('calcDuration').textContent = label;
+      document.getElementById('calcTotalPreview').textContent = fmtMoney(price);
+      if (updateInput) document.getElementById('customTotal').value = price;
+    }
+
+    function updatePreviewFromInput() {
+      const val = Number(document.getElementById('customTotal').value || 0);
+      document.getElementById('calcTotalPreview').textContent = fmtMoney(val);
     }
 
     document.getElementById('orderForm').addEventListener('submit', (e) => {
@@ -746,7 +884,7 @@
         endDate: isHour ? document.getElementById('hourDate').value : document.getElementById('endDate').value,
         startTime: isHour ? document.getElementById('startTime').value : '',
         endTime: isHour ? document.getElementById('endTime').value : document.getElementById('dayEndTime').value,
-        dailyRate: Number(document.getElementById('dailyRate').value || 0),
+        totalAmount: Number(document.getElementById('customTotal').value || 0),
         deposit: Number(document.getElementById('deposit').value || 0),
       };
       if (id) {
@@ -770,19 +908,20 @@
       document.getElementById('customerName').value = o.name;
       document.getElementById('customerPhone').value = o.phone;
       document.getElementById('equipment').value = o.equipment;
-      document.getElementById('dailyRate').value = o.dailyRate;
       document.getElementById('deposit').value = o.deposit;
+      document.getElementById('customTotal').value = getOrderTotal(o);
       if (o.rentalType === 'hour') {
         document.getElementById('hourDate').value = o.startDate;
         document.getElementById('startTime').value = o.startTime || '08:00';
-        document.getElementById('endTime').value = o.endTime || '11:00';
-        setRentalType('hour');
+        document.getElementById('endTime').value = o.endTime || '10:00';
+        setRentalType('hour', false);
       } else {
         document.getElementById('startDate').value = o.startDate;
         document.getElementById('endDate').value = o.endDate;
         document.getElementById('dayEndTime').value = o.endTime || '20:00';
-        setRentalType('day');
+        setRentalType('day', false);
       }
+      updatePreviewFromInput();
       document.getElementById('orderModal').classList.remove('hidden');
     }
 
@@ -793,11 +932,13 @@
         d.setHours(d.getHours() + amount);
         o.endDate = d.toISOString().split('T')[0];
         o.endTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        o.totalAmount = calcPriceByTable('hour', getOrderUnits(o));
         showToast(`Đã gia hạn thêm ${amount} giờ!`);
       } else {
         const d = new Date(o.endDate);
         d.setDate(d.getDate() + amount);
         o.endDate = d.toISOString().split('T')[0];
+        o.totalAmount = calcPriceByTable('day', getOrderUnits(o));
         showToast(`Đã gia hạn thêm ${amount} ngày!`);
       }
       saveOrders();
@@ -840,8 +981,8 @@
     }
 
     function exportCSV() {
-      const header = ['Ma don', 'Hinh thuc', 'Khach hang', 'SDT', 'Thiet bi', 'Ngay thue', 'Ngay het han', 'Gio bat dau', 'Gio tra may', 'Don gia', 'Tien coc', 'Trang thai'];
-      const rows = orders.map(o => [o.id, o.rentalType === 'hour' ? 'Theo gio' : 'Theo ngay', `"${o.name}"`, o.phone, `"${o.equipment}"`, o.startDate, o.endDate, o.startTime || '', o.endTime || '', o.dailyRate, o.deposit, o.returned ? 'Da tra' : 'Dang thue']);
+      const header = ['Ma don', 'Hinh thuc', 'Khach hang', 'SDT', 'Thiet bi', 'Ngay thue', 'Ngay het han', 'Gio bat dau', 'Gio tra may', 'Tong tien', 'Tien coc', 'Trang thai'];
+      const rows = orders.map(o => [o.id, o.rentalType === 'hour' ? 'Theo gio' : 'Theo ngay', `"${o.name}"`, o.phone, `"${o.equipment}"`, o.startDate, o.endDate, o.startTime || '', o.endTime || '', getOrderTotal(o), o.deposit, o.returned ? 'Da tra' : 'Dang thue']);
       const csv = '\uFEFF' + [header.join(','), ...rows.map(r => r.join(','))].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
