@@ -2,18 +2,20 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>CamRent Pro — Quản lý cho thuê máy ảnh</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     .glass-header {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
       body * { visibility: hidden; }
       #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
@@ -26,13 +28,13 @@
 
   <!-- ==================== 1. MÀN HÌNH ĐĂNG NHẬP ==================== -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-slate-100">
-      <div class="text-center mb-8">
-        <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/30">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+      <div class="text-center mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-500/30">
           <i class="fa-solid fa-camera-retro text-2xl"></i>
         </div>
         <h1 class="text-2xl font-bold text-slate-900">CamRent Pro</h1>
-        <p class="text-sm text-slate-500 mt-1">Hệ thống quản lý cho thuê máy ảnh chuyên nghiệp</p>
+        <p class="text-sm text-slate-500 mt-1">Quản lý cho thuê máy ảnh</p>
       </div>
 
       <form id="loginForm" class="space-y-4">
@@ -40,8 +42,8 @@
           <label class="block text-sm font-medium text-slate-700 mb-1">Gmail quản trị</label>
           <div class="relative">
             <i class="fa-regular fa-envelope absolute left-3.5 top-3.5 text-slate-400"></i>
-            <input type="email" id="loginEmail" required placeholder="admin@gmail.com"
-              class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" />
+            <input type="email" id="loginEmail" required placeholder="Nhập Gmail của bạn"
+              class="w-full pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" />
           </div>
         </div>
 
@@ -49,8 +51,8 @@
           <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
           <div class="relative">
             <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400"></i>
-            <input type="password" id="loginPassword" required placeholder="••••••"
-              class="w-full pl-10 pr-10 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" />
+            <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu"
+              class="w-full pl-10 pr-10 py-3 sm:py-2.5 text-base sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" />
             <button type="button" onclick="togglePassword()" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600">
               <i id="eyeIcon" class="fa-regular fa-eye"></i>
             </button>
@@ -61,11 +63,9 @@
           <i class="fa-solid fa-circle-exclamation mr-1"></i> Sai Gmail hoặc mật khẩu!
         </p>
 
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl transition shadow-md shadow-blue-600/20">
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3 sm:py-2.5 rounded-xl transition shadow-md shadow-blue-600/20">
           Đăng nhập
         </button>
-
-       
       </form>
     </div>
   </div>
@@ -75,42 +75,36 @@
 
     <!-- A. HEADER KÍNH MỜ -->
     <header class="glass-header sticky top-0 z-30 border-b border-slate-200/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-sm">
-            <i class="fa-solid fa-camera-retro"></i>
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-camera-retro text-sm sm:text-base"></i>
           </div>
-          <div>
-            <h1 class="font-bold text-slate-900 leading-tight">CamRent Pro</h1>
-            <p id="liveClock" class="text-xs text-slate-500">Đang tải thời gian...</p>
+          <div class="min-w-0">
+            <h1 class="font-bold text-slate-900 leading-tight text-sm sm:text-base truncate">CamRent Pro</h1>
+            <p id="liveClock" class="text-[11px] sm:text-xs text-slate-500 truncate">Đang tải...</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Chuông thông báo -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <div class="relative">
             <button onclick="toggleNotifications()" class="relative w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
               <i class="fa-regular fa-bell"></i>
               <span id="notifBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
             </button>
-            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-40">
+            <div id="notifDropdown" class="hidden fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-40">
               <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                 <span class="text-sm font-semibold text-slate-800">Cảnh báo đơn gấp</span>
-                <span class="text-xs text-slate-400">Tự động cập nhật</span>
+                <button onclick="toggleNotifications()" class="text-xs text-slate-400 hover:text-slate-600">Đóng</button>
               </div>
               <div id="notifList" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div>
             </div>
           </div>
 
-          <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-3.5 py-2 rounded-xl flex items-center gap-2 shadow-sm transition">
+          <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium px-3 sm:px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-sm transition">
             <i class="fa-solid fa-plus"></i>
-            <span class="hidden sm:inline">Thêm đơn thuê</span>
+            <span>Thêm đơn</span>
           </button>
-
-          <div class="hidden md:flex items-center gap-2 pl-2 border-l border-slate-200">
-            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">AD</div>
-            <span class="text-sm font-medium text-slate-700">Admin</span>
-          </div>
 
           <button onclick="logout()" title="Đăng xuất" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 flex items-center justify-center transition">
             <i class="fa-solid fa-right-from-bracket"></i>
@@ -119,101 +113,98 @@
       </div>
     </header>
 
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 flex-1">
 
-      <!-- B. 4 THẺ KPI (BẤM ĐỂ LỌC NHANH) -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div onclick="setFilter('active')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-blue-400 hover:shadow-md transition">
+      <!-- B. 4 THẺ KPI (ĐIỆN THOẠI: 2x2 | MÁY TÍNH: 4 CỘT) -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div onclick="setFilter('active')" class="cursor-pointer bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 hover:border-blue-400 active:scale-[0.98] transition">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Đang thuê</p>
-              <h3 id="kpiActive" class="text-2xl font-bold text-slate-900 mt-1">0</h3>
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Đang thuê</p>
+              <h3 id="kpiActive" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 sm:mt-1">0</h3>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm sm:text-lg">
               <i class="fa-solid fa-camera"></i>
             </div>
           </div>
-          <p class="text-xs text-blue-600 mt-3 font-medium">Bấm để lọc đơn đang thuê →</p>
         </div>
 
-        <div onclick="setFilter('soon')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition">
+        <div onclick="setFilter('soon')" class="cursor-pointer bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 hover:border-amber-400 active:scale-[0.98] transition">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Sắp hết hạn</p>
-              <h3 id="kpiSoon" class="text-2xl font-bold text-amber-600 mt-1">0</h3>
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Sắp hết</p>
+              <h3 id="kpiSoon" class="text-xl sm:text-2xl font-bold text-amber-600 mt-0.5 sm:mt-1">0</h3>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm sm:text-lg">
               <i class="fa-solid fa-clock"></i>
             </div>
           </div>
-          <p class="text-xs text-amber-600 mt-3 font-medium">Còn ≤ 1 ngày trả máy →</p>
         </div>
 
-        <div onclick="setFilter('overdue')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-red-400 hover:shadow-md transition">
+        <div onclick="setFilter('overdue')" class="cursor-pointer bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 hover:border-red-400 active:scale-[0.98] transition">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Quá hạn</p>
-              <h3 id="kpiOverdue" class="text-2xl font-bold text-red-600 mt-1">0</h3>
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Quá hạn</p>
+              <h3 id="kpiOverdue" class="text-xl sm:text-2xl font-bold text-red-600 mt-0.5 sm:mt-1">0</h3>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-lg">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-sm sm:text-lg">
               <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
           </div>
-          <p class="text-xs text-red-600 mt-3 font-medium">Cần liên hệ thu hồi ngay →</p>
         </div>
 
-        <div onclick="setFilter('all')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-emerald-400 hover:shadow-md transition">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Tổng doanh thu</p>
-              <h3 id="kpiRevenue" class="text-2xl font-bold text-emerald-600 mt-1">0đ</h3>
+        <div onclick="setFilter('all')" class="cursor-pointer bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 hover:border-emerald-400 active:scale-[0.98] transition">
+          <div class="flex items-center justify-between gap-1">
+            <div class="min-w-0">
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider">Doanh thu</p>
+              <h3 id="kpiRevenue" class="text-lg sm:text-2xl font-bold text-emerald-600 mt-0.5 sm:mt-1 truncate">0đ</h3>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm sm:text-lg shrink-0">
               <i class="fa-solid fa-sack-dollar"></i>
             </div>
           </div>
-          <p id="kpiDeposit" class="text-xs text-slate-500 mt-3">Đang giữ cọc: 0đ</p>
+          <p id="kpiDeposit" class="text-[11px] text-slate-500 mt-1 truncate">Giữ cọc: 0đ</p>
         </div>
       </section>
 
       <!-- C. THANH CÔNG CỤ TÌM KIẾM, LỌC & SẮP XẾP -->
-      <section class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <!-- Tìm kiếm -->
-          <div class="relative flex-1 max-w-md">
+      <section class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="relative flex-1">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-            <input type="text" id="searchInput" oninput="renderOrders()" placeholder="Tìm tên khách, SĐT, tên máy ảnh..."
-              class="w-full pl-10 pr-9 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
+            <input type="text" id="searchInput" oninput="renderOrders()" placeholder="Tìm tên khách, SĐT, máy ảnh..."
+              class="w-full pl-10 pr-9 py-2.5 sm:py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" />
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="sortSelect" onchange="renderOrders()" class="text-sm border border-slate-200 rounded-xl px-3 py-2 bg-white outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="dueAsc">Sắp xếp: Ngày trả gần nhất</option>
-              <option value="newest">Sắp xếp: Mới tạo nhất</option>
-              <option value="totalDesc">Sắp xếp: Giá trị cao nhất</option>
+          <div class="flex items-center gap-2">
+            <select id="sortSelect" onchange="renderOrders()" class="flex-1 sm:flex-none text-xs sm:text-sm border border-slate-200 rounded-xl px-3 py-2 bg-white outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="dueAsc">Ngày trả gần nhất</option>
+              <option value="newest">Mới tạo nhất</option>
+              <option value="totalDesc">Giá trị cao nhất</option>
             </select>
 
-            <button onclick="exportCSV()" class="text-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-file-csv"></i> Xuất CSV
+            <button onclick="exportCSV()" class="text-xs sm:text-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium px-3 py-2 rounded-xl flex items-center gap-1.5 transition shrink-0">
+              <i class="fa-solid fa-file-csv"></i>
+              <span>Xuất CSV</span>
             </button>
           </div>
         </div>
 
-        <!-- Tabs lọc dạng Pill -->
-        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-          <button data-filter="all" onclick="setFilter('all')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition">Tất cả</button>
-          <button data-filter="active" onclick="setFilter('active')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition">Đang thuê</button>
-          <button data-filter="soon" onclick="setFilter('soon')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition">Sắp hết hạn</button>
-          <button data-filter="overdue" onclick="setFilter('overdue')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition">Quá hạn</button>
-          <button data-filter="returned" onclick="setFilter('returned')" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition">Đã trả</button>
+        <!-- Tabs lọc dạng Pill (cuộn ngang mượt trên điện thoại) -->
+        <div class="flex items-center gap-2 pt-2 border-t border-slate-100 overflow-x-auto no-scrollbar">
+          <button data-filter="all" onclick="setFilter('all')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Tất cả</button>
+          <button data-filter="active" onclick="setFilter('active')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Đang thuê</button>
+          <button data-filter="soon" onclick="setFilter('soon')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Sắp hết hạn</button>
+          <button data-filter="overdue" onclick="setFilter('overdue')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Quá hạn</button>
+          <button data-filter="returned" onclick="setFilter('returned')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">Đã trả</button>
         </div>
       </section>
 
-      <!-- D. BẢNG QUẢN LÝ ĐƠN THUÊ -->
-      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <!-- D1. GIAO DIỆN MÁY TÍNH (BẢNG) -->
+      <section class="hidden md:block bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -229,58 +220,64 @@
             <tbody id="ordersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
-        <div id="emptyState" class="hidden py-14 text-center">
-          <i class="fa-regular fa-folder-open text-4xl text-slate-300 mb-3"></i>
-          <p class="text-slate-500 font-medium">Không tìm thấy đơn thuê nào phù hợp.</p>
-        </div>
       </section>
+
+      <!-- D2. GIAO DIỆN ĐIỆN THOẠI (THẺ CARD) -->
+      <section id="ordersCardList" class="md:hidden space-y-3"></section>
+
+      <!-- Trạng thái trống -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200/80 py-14 text-center">
+        <i class="fa-regular fa-folder-open text-4xl text-slate-300 mb-3"></i>
+        <p class="text-slate-500 font-medium text-sm">Chưa có đơn thuê nào.</p>
+        <button onclick="openModal()" class="mt-3 text-xs font-semibold text-blue-600 bg-blue-50 px-4 py-2 rounded-xl">+ Tạo đơn đầu tiên</button>
+      </div>
     </main>
   </div>
 
   <!-- ==================== MODAL THÊM / SỬA ĐƠN ==================== -->
-  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h2 id="modalTitle" class="text-lg font-bold text-slate-900">Thêm đơn thuê mới</h2>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+        <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900">Thêm đơn thuê mới</h2>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <form id="orderForm" class="p-6 space-y-4">
+      <form id="orderForm" class="p-5 space-y-4">
         <input type="hidden" id="editOrderId" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Tên khách hàng *</label>
-            <input type="text" id="customerName" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" id="customerName" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Số điện thoại *</label>
-            <input type="text" id="customerPhone" required class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="tel" id="customerPhone" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-medium text-slate-600 mb-1">Thiết bị (Máy ảnh / Ống kính) *</label>
-          <input type="text" id="equipment" required placeholder="VD: Sony A7 IV + Lens 24-70mm GM" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" id="equipment" required placeholder="VD: Sony A7 IV + Lens 24-70mm GM" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Ngày thuê *</label>
-            <input type="date" id="startDate" required onchange="calcTotal()" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="date" id="startDate" required onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Ngày hết hạn *</label>
-            <input type="date" id="endDate" required onchange="calcTotal()" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="date" id="endDate" required onchange="calcTotal()" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Đơn giá / ngày (VNĐ) *</label>
-            <input type="number" id="dailyRate" required min="0" step="10000" oninput="calcTotal()" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-medium text-slate-600 mb-1">Đơn giá / ngày *</label>
+            <input type="number" id="dailyRate" required min="0" step="10000" oninput="calcTotal()" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Tiền cọc (VNĐ)</label>
-            <input type="number" id="deposit" min="0" step="50000" value="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="number" id="deposit" min="0" step="50000" value="0" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
@@ -289,9 +286,9 @@
           <span id="calcTotalPreview" class="text-base font-bold text-blue-700">0đ</span>
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Hủy</button>
-          <button type="submit" class="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm">Lưu đơn thuê</button>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal()" class="flex-1 sm:flex-none px-4 py-3 sm:py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Hủy</button>
+          <button type="submit" class="flex-1 sm:flex-none px-6 py-3 sm:py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm">Lưu đơn thuê</button>
         </div>
       </form>
     </div>
@@ -306,13 +303,13 @@
             <h2 class="text-xl font-bold text-slate-900">CamRent Pro</h2>
             <p class="text-xs text-slate-500">Biên nhận cho thuê thiết bị</p>
           </div>
-          <span id="invId" class="text-xs font-mono bg-slate-100 px-2 py-1 rounded-lg">#001</span>
+          <span id="invId" class="text-xs font-mono bg-slate-100 px-2 py-1 rounded-lg">#101</span>
         </div>
         <div class="space-y-2 text-sm">
-          <div class="flex justify-between"><span class="text-slate-500">Khách hàng:</span><span id="invName" class="font-semibold"></span></div>
-          <div class="flex justify-between"><span class="text-slate-500">Số điện thoại:</span><span id="invPhone"></span></div>
-          <div class="flex justify-between"><span class="text-slate-500">Thiết bị:</span><span id="invEquip" class="font-medium text-right max-w-[200px]"></span></div>
-          <div class="flex justify-between"><span class="text-slate-500">Thời gian:</span><span id="invDates"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">Khách hàng:</span><span id="invName" class="font-semibold text-right"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">Số điện thoại:</span><span id="invPhone"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">Thiết bị:</span><span id="invEquip" class="font-medium text-right max-w-[200px]"></span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">Thời gian:</span><span id="invDates" class="text-right"></span></div>
           <div class="border-t border-dashed border-slate-200 my-2 pt-2 flex justify-between"><span class="text-slate-500">Tổng tiền thuê:</span><span id="invTotal" class="font-bold text-slate-900"></span></div>
           <div class="flex justify-between"><span class="text-slate-500">Đã cọc:</span><span id="invDeposit" class="text-emerald-600 font-medium"></span></div>
           <div class="flex justify-between text-base"><span class="font-semibold">Còn lại:</span><span id="invBalance" class="font-bold text-blue-600"></span></div>
@@ -320,32 +317,31 @@
       </div>
       <div class="no-print px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
         <button onclick="document.getElementById('invoiceModal').classList.add('hidden')" class="px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-100">Đóng</button>
-        <button onclick="window.print()" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl"><i class="fa-solid fa-print mr-1"></i> In / Xuất PDF</button>
+        <button onclick="window.print()" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl"><i class="fa-solid fa-print mr-1"></i> In / PDF</button>
       </div>
     </div>
   </div>
 
   <!-- TOAST THÔNG BÁO -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-xl flex items-center gap-2">
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-50 bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 whitespace-nowrap">
     <i class="fa-solid fa-circle-check text-emerald-400"></i>
     <span id="toastMsg">Đã lưu thành công!</span>
   </div>
 
   <script>
+    // === ĐỔI GMAIL & MẬT KHẨU CỦA BẠN TẠI ĐÂY ===
     const ADMIN_EMAIL = 'chothuemayanhtv2026@gmail.com';
     const ADMIN_PASS = 'chothuemayanh123';
-    const STORAGE_KEY = 'camrent_pro_orders_v2';
+    const STORAGE_KEY = 'camrent_pro_orders_v3';
 
     let currentFilter = 'all';
-   let orders = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let orders = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
     function addDaysStr(days) {
       const d = new Date();
       d.setDate(d.getDate() + days);
       return d.toISOString().split('T')[0];
     }
-
-    
 
     function saveOrders() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
@@ -358,11 +354,6 @@
       inp.type = inp.type === 'password' ? 'text' : 'password';
       icon.classList.toggle('fa-eye');
       icon.classList.toggle('fa-eye-slash');
-    }
-
-    function quickFillLogin() {
-      document.getElementById('loginEmail').value = ADMIN_EMAIL;
-      document.getElementById('loginPassword').value = ADMIN_PASS;
     }
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
@@ -394,7 +385,7 @@
     // ========== ĐỒNG HỒ ==========
     function updateClock() {
       const now = new Date();
-      document.getElementById('liveClock').textContent = now.toLocaleString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      document.getElementById('liveClock').textContent = now.toLocaleString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -414,7 +405,7 @@
       const end = new Date(o.endDate); end.setHours(0, 0, 0, 0);
       const diffDays = Math.round((end - today) / (1000 * 60 * 60 * 24));
       if (diffDays < 0) return { key: 'overdue', label: `Quá hạn ${Math.abs(diffDays)} ngày`, dot: 'bg-red-500', badge: 'bg-red-50 text-red-700' };
-      if (diffDays <= 1) return { key: 'soon', label: diffDays === 0 ? 'Hết hạn hôm nay' : 'Còn 1 ngày', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700' };
+      if (diffDays <= 1) return { key: 'soon', label: diffDays === 0 ? 'Hết hôm nay' : 'Còn 1 ngày', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700' };
       return { key: 'active', label: `Còn ${diffDays} ngày`, dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700' };
     }
 
@@ -426,7 +417,7 @@
       const t = document.getElementById('toast');
       document.getElementById('toastMsg').textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2600);
+      setTimeout(() => t.classList.add('hidden'), 2400);
     }
 
     // ========== RENDER DASHBOARD ==========
@@ -444,7 +435,6 @@
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
 
-      // KPI & Notifications
       let active = 0, soon = 0, overdue = 0, revenue = 0, depositHeld = 0;
       const urgent = [];
       const counts = { all: orders.length, active: 0, soon: 0, overdue: 0, returned: 0 };
@@ -464,21 +454,17 @@
       document.getElementById('kpiSoon').textContent = soon;
       document.getElementById('kpiOverdue').textContent = overdue;
       document.getElementById('kpiRevenue').textContent = fmtMoney(revenue);
-      document.getElementById('kpiDeposit').textContent = `Đang giữ cọc: ${fmtMoney(depositHeld)}`;
+      document.getElementById('kpiDeposit').textContent = `Giữ cọc: ${fmtMoney(depositHeld)}`;
 
-      // Update pills
-      const labels = { all: 'Tất cả', active: 'Đang thuê', soon: 'Sắp hết hạn', overdue: 'Quá hạn', returned: 'Đã trả' };
+      const labels = { all: 'Tất cả', active: 'Đang thuê', soon: 'Sắp hết', overdue: 'Quá hạn', returned: 'Đã trả' };
       document.querySelectorAll('.filter-pill').forEach(btn => {
         const f = btn.dataset.filter;
         btn.textContent = `${labels[f]} (${counts[f]})`;
-        if (f === currentFilter) {
-          btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition';
-        } else {
-          btn.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-        }
+        btn.className = f === currentFilter
+          ? 'filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition'
+          : 'filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
       });
 
-      // Notification badge & list
       const badge = document.getElementById('notifBadge');
       badge.textContent = urgent.length;
       badge.classList.toggle('hidden', urgent.length === 0);
@@ -486,14 +472,13 @@
         ? '<p class="text-slate-400 text-center py-4">Không có đơn nào gấp.</p>'
         : urgent.map(({ o, st }) => `
             <div class="p-2.5 rounded-xl bg-slate-50 flex items-center justify-between gap-2">
-              <div>
-                <p class="font-semibold text-slate-800 text-xs">${o.name}</p>
-                <p class="text-[11px] text-slate-500">${o.equipment}</p>
+              <div class="min-w-0">
+                <p class="font-semibold text-slate-800 text-xs truncate">${o.name}</p>
+                <p class="text-[11px] text-slate-500 truncate">${o.equipment}</p>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${st.badge}">${st.label}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${st.badge}">${st.label}</span>
             </div>`).join('');
 
-      // Filter & sort
       let filtered = orders.filter(o => {
         const st = getStatus(o);
         const matchFilter = currentFilter === 'all' || st.key === currentFilter;
@@ -506,10 +491,10 @@
       if (sortMode === 'newest') filtered.sort((a, b) => b.id - a.id);
       if (sortMode === 'totalDesc') filtered.sort((a, b) => (getDaysBetween(b.startDate, b.endDate) * b.dailyRate) - (getDaysBetween(a.startDate, a.endDate) * a.dailyRate));
 
-      const tbody = document.getElementById('ordersTableBody');
       document.getElementById('emptyState').classList.toggle('hidden', filtered.length > 0);
 
-      tbody.innerHTML = filtered.map(o => {
+      // Render bảng cho máy tính
+      document.getElementById('ordersTableBody').innerHTML = filtered.map(o => {
         const st = getStatus(o);
         const days = getDaysBetween(o.startDate, o.endDate);
         const total = days * o.dailyRate;
@@ -551,6 +536,48 @@
               </div>
             </td>
           </tr>`;
+      }).join('');
+
+      // Render thẻ Card cho điện thoại
+      document.getElementById('ordersCardList').innerHTML = filtered.map(o => {
+        const st = getStatus(o);
+        const days = getDaysBetween(o.startDate, o.endDate);
+        const total = days * o.dailyRate;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">${getInitials(o.name)}</div>
+                <div class="min-w-0">
+                  <p class="font-bold text-slate-900 text-sm truncate">${o.name}</p>
+                  <a href="tel:${o.phone}" class="text-xs text-blue-600 font-medium">${o.phone}</a>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${st.badge}">
+                <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${st.label}
+              </span>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3 space-y-1.5 text-xs">
+              <p class="font-semibold text-slate-800 text-sm">${o.equipment}</p>
+              <div class="flex justify-between text-slate-600">
+                <span><i class="fa-regular fa-calendar mr-1"></i>${fmtDate(o.startDate)} → ${fmtDate(o.endDate)}</span>
+                <span>${days} ngày</span>
+              </div>
+              <div class="flex justify-between pt-1.5 border-t border-slate-200/70">
+                <span class="text-slate-500">Cọc: ${fmtMoney(o.deposit)}</span>
+                <span class="font-bold text-slate-900 text-sm">${fmtMoney(total)}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 pt-0.5">
+              ${!o.returned ? `<button onclick="extendOrder(${o.id}, 1)" class="flex-1 py-2 text-xs font-semibold bg-blue-50 text-blue-700 rounded-xl">+1 ngày</button>` : ''}
+              ${!o.returned ? `<button onclick="markReturned(${o.id})" class="flex-1 py-2 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-xl"><i class="fa-solid fa-check mr-1"></i>Trả</button>` : ''}
+              <button onclick="viewInvoice(${o.id})" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-receipt"></i></button>
+              <button onclick="editOrder(${o.id})" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteOrder(${o.id})" class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>`;
       }).join('');
     }
 
@@ -633,7 +660,7 @@
       o.endDate = d.toISOString().split('T')[0];
       saveOrders();
       renderOrders();
-      showToast(`Đã gia hạn đơn #${id} thêm ${days} ngày!`);
+      showToast(`Đã gia hạn thêm ${days} ngày!`);
     }
 
     function markReturned(id) {
@@ -641,7 +668,7 @@
       o.returned = true;
       saveOrders();
       renderOrders();
-      showToast(`Đơn #${id} đã hoàn tất trả máy!`);
+      showToast(`Đã hoàn tất trả máy!`);
     }
 
     function deleteOrder(id) {
