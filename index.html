@@ -337,7 +337,7 @@
     const STORAGE_KEY = 'camrent_pro_orders_v2';
 
     let currentFilter = 'all';
-    let orders = JSON.parse(localStorage.getItem(STORAGE_KEY)) || seedData();
+   let orders = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
     function addDaysStr(days) {
       const d = new Date();
@@ -345,14 +345,7 @@
       return d.toISOString().split('T')[0];
     }
 
-    function seedData() {
-      return [
-        { id: 101, name: 'Nguyễn Minh Quân', phone: '0901234567', equipment: 'Sony A7 IV + 24-70mm GM', startDate: addDaysStr(-2), endDate: addDaysStr(1), dailyRate: 550000, deposit: 2000000, returned: false },
-        { id: 102, name: 'Trần Thảo Vy', phone: '0918765432', equipment: 'Canon EOS R6 Mark II', startDate: addDaysStr(-4), endDate: addDaysStr(-1), dailyRate: 500000, deposit: 1500000, returned: false },
-        { id: 103, name: 'Lê Hoàng Nam', phone: '0987654321', equipment: 'Fujifilm X-T5 + 35mm f/1.4', startDate: addDaysStr(0), endDate: addDaysStr(4), dailyRate: 400000, deposit: 1000000, returned: false },
-        { id: 104, name: 'Phạm Gia Bảo', phone: '0933112233', equipment: 'DJI Ronin RS3 Pro', startDate: addDaysStr(-6), endDate: addDaysStr(-3), dailyRate: 250000, deposit: 500000, returned: true }
-      ];
-    }
+    
 
     function saveOrders() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
